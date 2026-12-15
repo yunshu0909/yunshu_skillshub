@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; connect-src 'none'">
+<meta name="theme-color" content="#241c16">
+<title>@@title@@ · 全屋漫游</title>
+<style>@@css@@</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.8 4.8l2.1 2.1m10.2 10.2 2.1 2.1m0-14.4-2.1 2.1M6.9 17.1l-2.1 2.1"/></symbol>
+    <symbol id="split" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M12 2v20M6 12h3m6 0h3"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="contract" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></symbol>
+    <symbol id="less" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="more" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><path d="M2 5q10 4 20 0v14q-10-4-20 0zM6 12h12m-3-2 3 2-3 2"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14.2A9 9 0 0 1 9.8 3.3 9 9 0 1 0 20.7 14.2Z"/></symbol>
+    <symbol id="floor" viewBox="0 0 24 24"><path d="M3 5h13V3h5v17H10v1H3zM3 12h4m3 0h2V5m9 7h-5m-6 0v4m0 3v1"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><path d="M5 6h2l1.7-2h6.6L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="12.8" r="4.2"/></symbol>
+    <symbol id="route" viewBox="0 0 24 24"><path d="M3 15 12 6l9 9m-15 4 6-6 6 6"/></symbol>
+</defs></svg>
+<main id="space" aria-label="@@title@@">
+  @@poster@@
+  <canvas id="view" tabindex="0" aria-label="环看房间" hidden></canvas>
+  <canvas id="still" tabindex="0" aria-label="室内效果图" hidden></canvas>
+  <div id="curtain" aria-hidden="true"></div>
+  <div id="shades" class="ui"></div>
+  <div id="spots" class="ui" aria-label="相邻空间"></div>
+  <div id="compare" hidden>
+    <div id="line"><button type="button" role="slider" id="grip" aria-valuemin="3" aria-valuemax="97" aria-valuenow="50" aria-label="拖动比较两张全景"><svg><use href="#chev"/></svg></button></div>
+    <span class="tag glass left-tag" id="leftTag"></span><span class="tag glass right-tag" id="rightTag"></span>
+  </div>
+  <header class="ui">
+    <div class="brand"><div class="caption">@@title@@<span> / </span><b id="format"></b></div><h1 id="name" aria-live="polite"></h1></div>
+    <div id="pairs" class="glass group" role="group" aria-label="切换场景" hidden><button id="pairA"></button><button id="pairB"></button><button id="pairSplit" title="在同一个角度拖动比较" aria-label="同屏看" aria-pressed="false"><svg><use href="#split"/></svg>同屏看</button></div>
+    <div class="tools">
+     <button class="glass circle" id="capture" title="保存当前画面" aria-label="保存当前画面"><svg><use href="#photo"/></svg></button>
+     <button class="glass circle" id="hide" title="隐藏工具栏 (H)" aria-label="隐藏工具栏"><svg><use href="#eye"/></svg></button>
+     <button class="glass circle" id="full" title="全屏 (F)" aria-label="全屏"><svg><use id="fullIcon" href="#expand"/></svg></button>
+    </div>
+  </header>
+  <div id="zoomgroup" class="ui glass group" role="group" aria-label="缩放">
+    <button id="plus" aria-label="放大"><svg><use href="#more"/></svg></button>
+    <button id="zoom" aria-label="恢复初始视角" title="恢复初始视角">1.0×</button>
+    <button id="minus" aria-label="缩小"><svg><use href="#less"/></svg></button>
+  </div>
+  <div id="explain" class="ui"><p id="hint" class="glass" role="status" hidden></p></div>
+  <footer class="ui">
+    <button id="rooms" class="glass" aria-haspopup="dialog" aria-label="全屋选房" title="全屋选房 (M)"><span class="mini" hidden><img id="miniImg" alt=""></span><span>全屋选房</span><svg><use href="#floor"/></svg></button>
+    <nav id="places" class="group glass" aria-label="看这里的细节"></nav>
+    <div id="stepper" class="glass group"><button id="previous" aria-label="上一站"><svg><use href="#back"/></svg></button><button id="next"><span id="nextName"></span><svg><use href="#forward"/></svg></button></div>
+  </footer>
+  <p class="ui footnote">@@notice@@</p>
+  <button id="unhide" class="glass" hidden aria-label="显示工具栏"><svg><use href="#eye"/></svg></button>
+  <div id="loading" role="status" hidden>正在打开</div>
+  <noscript><p class="warn">请在启用 JavaScript 的浏览器中打开。</p></noscript>
+  <div id="error" class="warn" hidden>这个视角暂时没能打开。<button id="retry">重试</button></div>
+</main>
+<dialog id="atlas" aria-labelledby="atlasTitle">
+ <div class="panel-head"><div><p class="eyebrow">@@title@@</p><h2 id="atlasTitle">全屋选房</h2></div><button class="x" id="closeAtlas" aria-label="关闭选房"><svg><use href="#close"/></svg></button></div>
+ <div class="atlas-body">
+  <section id="map" class="map-section" hidden><div class="map-space"><svg class="map-skin" aria-hidden="true"></svg><div id="mapPins"></div></div></section>
+  <div id="gallery"></div>
+ </div>
+</dialog>
+<script type="application/json" id="manifest">@@manifest@@</script>
+@@images@@
+<script>
+(()=>{
+@@core@@
+@@ui@@
+})()
+</script>
+</body>
+</html>

@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/yunshu0909/yunshu_skillshub/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/yunshu0909/yunshu_skillshub?style=flat-square&color=4E63D9" /></a>
   <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-172033?style=flat-square" /></a>
-  <img alt="28 skills" src="https://img.shields.io/badge/skills-28-E4AD53?style=flat-square&labelColor=172033" />
+  <img alt="29 skills" src="https://img.shields.io/badge/skills-29-E4AD53?style=flat-square&labelColor=172033" />
 </p>
 
 <p align="center">
@@ -145,7 +145,7 @@ for f in yunshu_skillshub/*/*/SKILL.md; do cp -R "$(dirname "$f")" ~/.claude/ski
 
 <img src="./assets/readme/scenes/visualization.jpg" width="100%" alt="可视化：画室里一边是乱纸堆，一边是画架上清楚的示意图" />
 
-让别人一眼看懂：看案例知道别人做出了什么，看配图抓住一个意思，看漫画和 PPT 跟着讲解走，看长文能顺着读完。
+让别人一眼看懂：看案例知道别人做出了什么，看配图抓住一个意思，看漫画和 PPT 跟着讲解走，看长文能顺着读完，看户型图就能在装修好的家里转一圈。
 
 | Skill | 什么时候用 | 会得到 |
 | --- | --- | --- |
@@ -154,6 +154,7 @@ for f in yunshu_skillshub/*/*/SKILL.md; do cp -R "$(dirname "$f")" ~/.claude/ski
 | [漫画助手 · `comic-maker`](./visualization/comic-maker/SKILL.md) | 想用漫画讲清一个概念 | 一期 3:4 竖版漫画小课堂，老师可以换成你自己的 IP |
 | [PPT 助手 · `scene-ppt`](./visualization/scene-ppt/SKILL.md) | 分享或讲课要一套 PPT | 把一篇文章放进一个世界里讲，一页一张 16:9 图（图片，不是可编辑的 .pptx） |
 | [可读长文 · `readable-output`](./visualization/readable-output/SKILL.md) | 想把资料、复盘或教程写成给人读的 | 结构清楚的 HTML 长文 |
+| [全屋高清漫游 · `floorplan-tour`](./visualization/floorplan-tour/SKILL.md) | 有户型图，想看装修后的样子 | 先选风格，再出写实效果图，最后是一个离线双击就能打开的全屋漫游网页：拖动环看、切换房间、放大细节 |
 
 > 配图、漫画、PPT 三个助手用 Codex 内置的图像生成出图，需要本机装好 Codex CLI 并登录（走 Codex 订阅）。在 Claude Code 或 Codex 里都能用：Claude Code 负责设计画面时，出图交给 Codex。
 

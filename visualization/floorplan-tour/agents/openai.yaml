@@ -1,0 +1,4 @@
+interface:
+  display_name: "全屋高清漫游"
+  short_description: "从户型图和喜欢的风格出发，制作能直接环看全屋、切换房间和放大细节的写实全景"
+  default_prompt: "使用 $floorplan-tour 按这张户型图做写实家装效果。风格未定时先给我同一视角的方案选择，确定后只交一个打开就能环看、切房和放大细节的高清 HTML。"

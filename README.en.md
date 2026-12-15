@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/yunshu0909/yunshu_skillshub/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/yunshu0909/yunshu_skillshub?style=flat-square&color=4E63D9" /></a>
   <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-172033?style=flat-square" /></a>
-  <img alt="28 skills" src="https://img.shields.io/badge/skills-28-E4AD53?style=flat-square&labelColor=172033" />
+  <img alt="29 skills" src="https://img.shields.io/badge/skills-29-E4AD53?style=flat-square&labelColor=172033" />
 </p>
 
 <p align="center">
@@ -145,7 +145,7 @@ Writing grows out of your own ideas. If your point is clear, build the outline a
 
 <img src="./assets/readme/scenes/visualization.jpg" width="100%" alt="Visualization: a studio with a messy pile of paper on one side and a clear diagram on the easel" />
 
-Make it easy to grasp at a glance: real examples of what others built, one clear idea per image, comics and slides that walk people through, long reads people can follow to the end.
+Make it easy to grasp at a glance: real examples of what others built, one clear idea per image, comics and slides that walk people through, long reads people can follow to the end, and a floor plan you can walk through as a finished home.
 
 | Skill | When to use it | What you get |
 | --- | --- | --- |
@@ -154,6 +154,7 @@ Make it easy to grasp at a glance: real examples of what others built, one clear
 | [Comic maker · `comic-maker`](./visualization/comic-maker/SKILL.md) | You want to explain one idea as a comic | A 3:4 vertical comic "class", taught by your own character if you have one |
 | [Scene PPT · `scene-ppt`](./visualization/scene-ppt/SKILL.md) | You need slides for a talk or a lesson | An article told inside one "world", one 16:9 image per slide (images, not an editable .pptx) |
 | [Readable output · `readable-output`](./visualization/readable-output/SKILL.md) | You want to turn notes, a retro or a tutorial into something people read | A well-structured HTML long read |
+| [Floor plan tour · `floorplan-tour`](./visualization/floorplan-tour/SKILL.md) | You have a floor plan and want to see the finished home | Pick a style, get photorealistic renders, then one offline HTML tour you open with a double-click: look around, switch rooms, zoom into details |
 
 > The image, comic and slide skills render with Codex's built-in image generation, so Codex CLI must be installed and signed in (uses your Codex subscription). They work from Claude Code or Codex; when Claude Code designs the pictures, Codex does the rendering.
 

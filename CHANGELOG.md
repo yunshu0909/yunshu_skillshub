@@ -20,6 +20,9 @@ Changes that affect use are recorded here. Dates use Asia/Shanghai time. `Unrele
 
 ### 新增 / Added
 
+- 可视化新增全屋高清漫游 `floorplan-tour`：从户型图和选定的风格出发，做写实家装效果图，交付一个离线就能打开的全屋 360° 漫游 HTML（环看、切房、放大细节），视频按需另做。在用 skill 变为 29 个，可视化 6 个。
+  Visualization adds `floorplan-tour`: from a floor plan and a chosen style to photorealistic interior renders and one offline 360° home-tour HTML (look around, switch rooms, zoom in); videos only on request. 29 skills in use, 6 in Visualization.
+
 - Agent 分类新增 `skill-loader-audit`，支持统计 Claude Code 与 Codex 最近的技能使用记录，预览启停计划并恢复本批设置。
 
 - 可视化新增三个出图助手：配图助手 `image-render`（28 种带样张的风格、多种尺寸）、漫画助手 `comic-maker`（漫画小课堂，可换成自己的 IP）、PPT 助手 `scene-ppt`（11 个世界，一页一张 16:9 图）。三者都用 Codex 内置图像生成出图，需要本机装好并登录 Codex CLI。
